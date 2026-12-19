@@ -1,14 +1,15 @@
 import random
-def get_ticket_numbers(min_num =1 , max_num = 1000, quantity = 5):
-    ticket = set()
+def get_ticket_numbers(min_num = 1 , max_num = 1000, quantity = 5):
+    ticket = []
     numbers = 0
-    if min_num >= 1 and max_num <= 1000 and min_num < max_num and quantity > 0 and quantity <= max_num - min_num + 1:
+    if 1 <= min_num < max_num <= 1000 and  0 < quantity <= max_num - min_num + 1:
         while numbers < quantity:
             choice = random.randint(min_num, max_num)
-            ticket.add(choice)
-            numbers += 1
+            if choice not in ticket:
+                ticket.append(choice)
+                numbers += 1
 
-    print (ticket)
+    ticket.sort()
     return ticket
 
 lottery_numbers = get_ticket_numbers(1, 100, 10)

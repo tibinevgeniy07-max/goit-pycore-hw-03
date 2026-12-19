@@ -12,8 +12,8 @@ def normalize_phone(phone_number):
     elif formatted_phone_number.startswith("3"):
         formatted_phone_number = "+" + formatted_phone_number
     else:
-        formatted_phone_number = "+380" + formatted_phone_number
-    print(formatted_phone_number)
+        formatted_phone_number = ""
+    
     return formatted_phone_number
 
 raw_numbers = [
